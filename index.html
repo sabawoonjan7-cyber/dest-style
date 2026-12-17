@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dest.style | دنیای شهدخت</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#fffaf7;color:#33252b}
+header{background:#fff;padding:18px;text-align:center;border-bottom:1px solid #ead8d5}
+.logo{font-size:30px;font-weight:bold;color:#b58a54}
+header p{color:#987c79;margin:5px}
+nav{display:flex;justify-content:center;gap:18px;padding:15px;flex-wrap:wrap}
+nav a{color:#61444d;text-decoration:none}
+.hero{background:linear-gradient(135deg,#f7e4e6,#fff2df);padding:55px 20px;text-align:center}
+.hero h1{font-size:32px;color:#8f5265}
+.hero p{line-height:2}
+.btn{display:inline-block;background:#ad8050;color:white;padding:13px 25px;border-radius:25px;text-decoration:none;margin:8px}
+section{padding:35px 18px;text-align:center}
+h2{color:#986d72}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;max-width:700px;margin:auto}
+.product{background:white;border:1px solid #eee0dc;border-radius:15px;padding:22px 10px}
+.product span{font-size:35px}
+.product h3{font-size:16px}
+.try{background:#f9eeee;padding:30px;border-radius:18px;max-width:650px;margin:auto}
+input{max-width:100%;margin:15px}
+#preview{max-width:100%;max-height:350px;border-radius:15px}
+footer{background:#35272e;color:white;text-align:center;padding:25px;line-height:2}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Dest.style</div>
+<p>دنیای شهدخت | برای خانم‌های خاص</p>
+</header>
+
+<nav>
+<a href="#home">خانه</a>
+<a href="#products">محصولات</a>
+<a href="#try">اتاق پرو</a>
+<a href="#contact">تماس با ما</a>
+</nav>
+
+<div class="hero" id="home">
+<h1>به دنیای زیبایی خوش آمدید</h1>
+<p>از لباس افغانی تا مجلسی شیک ✨<br>
+مدل‌های متنوع برای هر سلیقه</p>
+<a class="btn" href="#products">مشاهده لباس‌ها</a>
+<a class="btn" href="#try">اتاق پرو مجازی</a>
+</div>
+
+<section id="products">
+<h2>مجموعه لباس‌های ما</h2>
+<div class="products">
+<div class="product"><span>👗</span><h3>لباس محفلی</h3></div>
+<div class="product"><span>🌸</span><h3>لباس افغانی</h3></div>
+<div class="product"><span>✨</span><h3>لباس عروسی</h3></div>
+<div class="product"><span>🧥</span><h3>لباس زمستانی</h3></div>
+</div>
+</section>
+
+<section id="try">
+<div class="try">
+<h2>اتاق پرو مجازی Dest.style</h2>
+<p>عکس خود را انتخاب کنید تا پیش‌نمایش آن را ببینید.</p>
+<input type="file" id="photo" accept="image/*">
+<br>
+<img id="preview" style="display:none">
+<p>نسخه ابتدایی اتاق پرو؛ قابلیت امتحان واقعی لباس را در مراحل بعد اضافه می‌کنیم.</p>
+</div>
+</section>
+
+<section id="contact">
+<h2>ارتباط با ما</h2>
+<p>برای سفارش و معلومات بیشتر با ما تماس بگیرید.</p>
+<a class="btn" href="https://wa.me/93707473743">سفارش از واتساپ</a>
+</section>
+
+<footer>
+<strong>Dest.style | دنیای شهدخت</strong>
+<p>لیسه مریم، کوچه رستورانت یمی، نگاه بزنس سنتر، منزل سوم</p>
+<p>تمام حقوق محفوظ است © 2026</p>
+</footer>
+
+<script>
+document.getElementById('photo').addEventListener('change',function(e){
+const file=e.target.files[0];
+if(file){
+const img=document.getElementById('preview');
+img.src=URL.createObjectURL(file);
+img.style.display='inline-block';
+}
+});
+</script>
+
+</body>
+</html>
