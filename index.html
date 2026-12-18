@@ -1,282 +1,574 @@
 
 
 
+
 <!DOCTYPE html>
-
 <html lang="fa" dir="rtl">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="theme-color" content="#fffaf7">
 <title>Dest.style | دنیای شهدخت</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
 
-*{box-sizing:border-box}
+:root {
+  --pink:#bd4773;
+  --gold:#b58a4a;
+  --dark:#49343d;
+  --cream:#fffaf6;
+  --soft:#f9edf0;
+}
 
-body{margin:0;font-family:Tahoma,Arial;background:#fffaf7;color:#49343b}
+* {box-sizing:border-box}
 
-header{text-align:center;background:#fff;padding:22px 10px;border-bottom:1px solid #ead8c7}
+html {scroll-behavior:smooth}
 
-.logo{font-size:30px;font-weight:bold;color:#d52c70}
+body {
+  margin:0;
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+}
 
-header p{color:#aa8751;margin:7px}
+a {text-decoration:none;color:inherit}
 
-nav{display:flex;justify-content:center;gap:22px;padding:15px;flex-wrap:wrap}
+header {
+  background:rgba(255,255,255,.96);
+  padding:18px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  position:sticky;
+  top:0;
+  z-index:100;
+  border-bottom:1px solid #eee1d9;
+}
 
-nav a{color:#704b55;text-decoration:none}
+.logo {
+  color:var(--pink);
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:1px;
+}
 
-.hero{padding:55px 20px;text-align:center;background:linear-gradient(135deg,#fff0f4,#f8e7d6)}
+.logo small {
+  display:block;
+  color:var(--gold);
+  font-size:11px;
+  font-weight:400;
+  letter-spacing:0;
+}
 
-.hero h1{color:#c52b69;font-size:30px}
+nav {
+  display:flex;
+  gap:22px;
+  align-items:center;
+  font-size:14px;
+}
 
-.hero p{line-height:2}
+nav a:hover {color:var(--pink)}
 
-.btn{display:inline-block;background:#c52b69;color:white;padding:13px 25px;border:0;border-radius:25px;text-decoration:none;cursor:pointer}
+.header-btn,.btn {
+  display:inline-block;
+  background:var(--pink);
+  color:white;
+  padding:12px 23px;
+  border-radius:30px;
+  border:0;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:14px;
+  transition:.3s;
+}
 
-section{padding:35px 18px;text-align:center}
+.btn:hover,.header-btn:hover {
+  background:var(--dark);
+  transform:translateY(-2px);
+}
 
-h2{color:#b88a43}
+.hero {
+  min-height:440px;
+  padding:65px 8%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:30px;
+  background:linear-gradient(120deg,#f9e9ed,#fff6e9);
+}
 
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.hero-content {max-width:530px}
 
-.product{background:white;border:1px solid #ead9c8;border-radius:14px;padding:10px}
+.hero h1 {
+  font-size:39px;
+  line-height:1.7;
+  color:var(--pink);
+  margin:0 0 12px;
+}
 
-.product img{width:100%;height:220px;object-fit:cover;border-radius:10px}
+.hero p {
+  line-height:2.2;
+  color:#755c60;
+}
 
-.product button{background:#b88a43;color:white;border:0;padding:10px;border-radius:20px;margin-top:8px}
+.hero img {
+  width:40%;
+  max-height:390px;
+  object-fit:cover;
+  border-radius:180px 180px 20px 20px;
+  box-shadow:0 15px 40px #8c53602a;
+}
 
-.upload{background:#fff0f4;border-radius:18px;padding:22px}
+.section {
+  padding:65px 6%;
+  text-align:center;
+}
 
-input{max-width:100%;margin:15px}
+.section-title {
+  color:var(--gold);
+  font-size:27px;
+  margin-bottom:8px;
+}
 
-#customerPhoto{max-width:100%;max-height:350px;border-radius:15px;display:none;margin:15px auto}
+.section-desc {
+  color:#947d7c;
+  margin-bottom:35px;
+  font-size:14px;
+}
 
-#selectedDress{max-width:100%;max-height:300px;border-radius:12px}
+.products {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:25px;
+  max-width:1100px;
+  margin:auto;
+}
 
-#result{display:none;background:white;padding:20px;border-radius:15px;margin-top:20px}
+.product {
+  background:white;
+  border:1px solid #eee1d9;
+  border-radius:17px;
+  overflow:hidden;
+  text-align:right;
+  padding-bottom:18px;
+  transition:.3s;
+}
 
-footer{background:#49343b;color:white;text-align:center;padding:25px;line-height:2}
+.product:hover {
+  transform:translateY(-6px);
+  box-shadow:0 12px 30px #79515b18;
+}
 
-@media(min-width:650px){.products{grid-template-columns:repeat(3,1fr)}}
+.product img {
+  width:100%;
+  height:330px;
+  object-fit:cover;
+  display:block;
+  background:#f7edf0;
+}
 
+.product-info {padding:12px 15px}
+
+.product h3 {
+  font-size:17px;
+  margin:8px 0;
+  color:var(--dark);
+}
+
+.product p {
+  font-size:13px;
+  color:#a18b83;
+}
+
+.product button {
+  background:var(--gold);
+  color:white;
+  border:0;
+  padding:10px 20px;
+  border-radius:25px;
+  cursor:pointer;
+  font-family:inherit;
+}
+
+.product button.selected {
+  background:var(--pink);
+}
+
+.categories {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:30px;
+}
+
+.categories span {
+  border:1px solid #e6d3c3;
+  border-radius:25px;
+  padding:9px 20px;
+  color:#876c65;
+  font-size:13px;
+}
+
+.fitting {
+  background:linear-gradient(135deg,#fff0f4,#f8eadc);
+}
+
+.upload-box {
+  max-width:650px;
+  margin:auto;
+  background:white;
+  border-radius:20px;
+  padding:30px;
+  box-shadow:0 10px 35px #76505b12;
+}
+
+.upload-box input {
+  display:block;
+  width:100%;
+  margin:20px auto;
+  padding:14px;
+  border:1px dashed #d6a5b5;
+  border-radius:12px;
+  font-family:inherit;
+}
+
+.preview {
+  display:none;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-top:25px;
+}
+
+.preview div {
+  background:#fffaf7;
+  border-radius:13px;
+  padding:10px;
+}
+
+.preview img {
+  width:100%;
+  height:280px;
+  object-fit:contain;
+  border-radius:10px;
+}
+
+.preview p {
+  font-size:13px;
+  color:var(--gold);
+}
+
+.contact {
+  background:white;
+}
+
+.contact p {
+  line-height:2.2;
+  color:#856d69;
+}
+
+footer {
+  background:#49343d;
+  color:white;
+  text-align:center;
+  padding:35px 15px;
+  line-height:2.3;
+}
+
+footer strong {color:#e4bd7d}
+
+@media(max-width:700px) {
+  header {
+    flex-direction:column;
+    padding:13px;
+  }
+
+  nav {
+    gap:15px;
+    font-size:12px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .header-btn {display:none}
+
+  .hero {
+    flex-direction:column;
+    text-align:center;
+    padding:45px 20px;
+  }
+
+  .hero h1 {font-size:29px}
+
+  .hero img {
+    width:85%;
+    max-height:340px;
+  }
+
+  .section {padding:45px 15px}
+
+  .products {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+
+  .product img {height:210px}
+
+  .product-info {padding:10px}
+
+  .product h3 {font-size:14px}
+
+  .product p {font-size:12px}
+
+  .product button {
+    font-size:12px;
+    padding:9px 13px;
+  }
+
+  .upload-box {padding:18px}
+
+  .preview img {height:190px}
+}
+
+@media(max-width:360px) {
+  .products {grid-template-columns:1fr}
+}
 </style>
-
 </head>
 
 <body>
 
 <header>
+  <div class="logo">
+    Dest.style
+    <small>دنیای شهدخت | زیبایی و اصالت</small>
+  </div>
 
-<div 
-<div class="products">
+  <nav>
+    <a href="#home">خانه</a>
+    <a href="#shop">لباس‌ها</a>
+    <a href="#fitting">اتاق پرو</a>
+    <a href="#contact">تماس</a>
+  </nav>
 
-<div class="product">
-<img src="images/04B44236-800C-43DD-87DE-87E2BE1AF8EB.png" alt="لباس صورتی">
-<h3>لباس صورتی مجلسی</h3>
-<p>مدل خاص و شیک</p>
-<button onclick="chooseDress(this)">انتخاب لباس</button>
-</div>
-
-<div class="product">
-<img src="images/BDCAC174-DBB5-4F9F-B259-A59FEAB19B72.png" alt="لباس صورتی مدل">
-<h3>لباس صورتی روی مدل</h3>
-<p>طراحی مدرن افغانی</p>
-<button onclick="chooseDress(this)">انتخاب لباس</button>
-</div>
-
-<div class="product">
-<img src="images/BDDFBC71-B822-410D-B0A7-6304B9637D07.png" alt="چپن آبی">
-<h3>چپن مخملی آبی</h3>
-<p>گلدوزی سنتی</p>
-<button onclick="chooseDress(this)">انتخاب لباس</button>
-</div>
-
-<div class="product">
-<img src="images/d102073f-8f42-4941-8520-50f5d5e0bd1e.jpeg" alt="لباس سبز">
-<h3>لباس سبز افغانی</h3>
-<p>طرح اصیل و رنگارنگ</p>
-<button onclick="chooseDress(this)">انتخاب لباس</button>
-</div>
-
-<div class="product">
-<img src="images/fad0d8a0-765b-4d8f-ab00-ca5df99ef2e5.jpeg" alt="لباس سبز و آبی">
-<h3>لباس سبز و آبی</h3>
-<p>طراحی مجلسی و سنتی</p>
-<button onclick="chooseDress(this)">انتخاب لباس</button>
-</div>
-
-</div>
-
-
-<p>دنیای شهدخت | لباس‌های خاص بانوان</p>
-
+  <a class="header-btn" href="#shop">مشاهده مجموعه</a>
 </header>
 
-<nav>
+<!-- صفحه اصلی -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>زیبایی اصیل، شکوهی متفاوت</h1>
+    <p>
+      به دنیای شهدخت خوش آمدید.
+      مجموعه‌ای از لباس‌های افغانی، مجلسی و سنتی
+      با طراحی خاص برای بانوان با سلیقه.
+    </p>
+    <a class="btn" href="#shop">مشاهده لباس‌ها</a>
+  </div>
 
-<a href="#home">خانه</a>
-
-<a href="#shop">لباس‌ها</a>
-
-<a href="#fitting">اتاق پرو</a>
-
-<a href="#contact">تماس</a>
-
-</nav>
-
-<div class="hero" id="home">
-
-<h1>به دنیای زیبایی خوش آمدید</h1>
-
-<p>زیبایی اصیل لباس افغانی، با طراحی مدرن و شیک</p>
-
-<a class="btn" href="#shop">مشاهده لباس‌ها</a>
-
-</div>
-
-<section id="shop">
-
-<h2>مجموعه لباس‌های ما</h2>
-
-<p>لباس مورد علاقه خود را انتخاب کنید.</p>
-
-<div class="products">
-
-<div class="product">
-
-<img src="images/04B44236-800C-43DD-87DE-87E2BE1AF8EB.png" alt="لباس افغانی صورتی">
-
-<h3>لباس افغانی صورتی</h3>
-
-<p>طراحی خاص و مجلسی</p>
-
-<button onclick="chooseDress(this)">انتخاب لباس</button>
-
-</div>
-
-</div>
-
+  <img
+    src="images/d102073f-8f42-4941-8520-50f5d5e0bd1e.jpeg"
+    alt="لباس سبز افغانی">
 </section>
 
-<section id="fitting">
+<!-- محصولات -->
+<section class="section" id="shop">
+  <h2 class="section-title">مجموعه اختصاصی ما</h2>
+  <p class="section-desc">
+    زیبایی و اصالت را در هر لباس تجربه کنید.
+  </p>
 
-<h2>اتاق پرو مجازی Dest.style</h2>
+  <div class="categories">
+    <span>لباس افغانی</span>
+    <span>لباس مجلسی</span>
+    <span>چپن سنتی</span>
+    <span>مدل‌های خاص</span>
+  </div>
 
-<p>عکس خود را انتخاب کنید و لباس مورد علاقه‌تان را ببینید.</p>
+  <div class="products">
 
-<div class="upload">
+    <div class="product">
+      <img src="images/04B44236-800C-43DD-87DE-87E2BE1AF8EB.png"
+           alt="لباس صورتی مجلسی">
+      <div class="product-info">
+        <h3>لباس صورتی مجلسی</h3>
+        <p>طراحی خاص و شیک</p>
+        <button onclick="chooseDress(this)">انتخاب لباس</button>
+      </div>
+    </div>
 
-<label>آپلود عکس خودتان:</label><br>
+    <div class="product">
+      <img src="images/BDCAC174-DBB5-4F9F-B259-A59FEAB19B72.png"
+           alt="لباس صورتی روی مدل">
+      <div class="product-info">
+        <h3>لباس صورتی مدل</h3>
+        <p>طراحی مدرن افغانی</p>
+        <button onclick="chooseDress(this)">انتخاب لباس</button>
+      </div>
+    </div>
 
-<input type="file" accept="image/*" id="photoInput">
+    <div class="product">
+      <img src="images/BDDFBC71-B822-410D-B0A7-6304B9637D07.png"
+           alt="چپن آبی">
+      <div class="product-info">
+        <h3>چپن مخملی آبی</h3>
+        <p>گلدوزی سنتی و اصیل</p>
+        <button onclick="chooseDress(this)">انتخاب لباس</button>
+      </div>
+    </div>
 
-<img id="customerPhoto" alt="عکس مشتری">
+    <div class="product">
+      <img src="images/d102073f-8f42-4941-8520-50f5d5e0bd1e.jpeg"
+           alt="لباس سبز افغانی">
+      <div class="product-info">
+        <h3>لباس سبز افغانی</h3>
+        <p>طرح اصیل و رنگارنگ</p>
+        <button onclick="chooseDress(this)">انتخاب لباس</button>
+      </div>
+    </div>
 
-<div id="result">
+    <div class="product">
+      <img src="images/fad0d8a0-765b-4d8f-ab00-ca5df99ef2e5.jpeg"
+           alt="لباس سبز و آبی">
+      <div class="product-info">
+        <h3>لباس سبز و آبی</h3>
+        <p>طراحی مجلسی و سنتی</p>
+        <button onclick="chooseDress(this)">انتخاب لباس</button>
+      </div>
+    </div>
 
-<h3>لباس انتخاب‌شده</h3>
-
-<img id="selectedDress" alt="لباس انتخابی">
-
-<p>پیش‌نمایش اولیه عکس شما و لباس انتخابی</p>
-
-</div>
-
-<br>
-
-<button class="btn" onclick="showPreview()">مشاهده پیش‌نمایش</button>
-
-</div>
-
+  </div>
 </section>
 
-<section id="contact">
+<!-- اتاق پرو -->
+<section class="section fitting" id="fitting">
+  <h2 class="section-title">اتاق پرو مجازی Dest.style</h2>
+  <p class="section-desc">
+    عکس خود را انتخاب کنید و لباس مورد علاقه‌تان را ببینید.
+  </p>
 
-<h2>ارتباط با دنیای شهدخت</h2>
+  <div class="upload-box">
+    <h3>تجربه انتخاب لباس</h3>
+    <p>ابتدا یک لباس از مجموعه انتخاب کنید.</p>
 
-<p>برای سفارش و کرایه لباس با ما تماس بگیرید.</p>
+    <label>آپلود عکس خودتان:</label>
+    <input type="file" id="photoInput" accept="image/*">
 
-<a class="btn" href="https://wa.me/93707473743">سفارش از واتساپ</a>
+    <button class="btn" onclick="showPreview()">
+      مشاهده پیش‌نمایش
+    </button>
 
+    <div class="preview" id="result">
+      <div>
+        <img id="customerPhoto" alt="عکس مشتری">
+        <p>عکس شما</p>
+      </div>
+      <div>
+        <img id="selectedDress" alt="لباس انتخاب‌شده">
+        <p>لباس انتخابی</p>
+      </div>
+    </div>
+
+    <p style="font-size:12px;color:#987f7b">
+      این بخش فعلاً پیش‌نمایش دو تصویر است و هنوز پرو واقعی روی بدن نیست.
+    </p>
+  </div>
+</section>
+
+<!-- تماس -->
+<section class="section contact" id="contact">
+  <h2 class="section-title">ارتباط با دنیای شهدخت</h2>
+
+  <p>
+    برای خرید، کرایه لباس و سفارش دوخت با ما در ارتباط شوید.
+    <br>
+    زیبایی شما، افتخار ماست.
+  </p>
+
+  <a class="btn"
+     href="https://wa.me/93707473743"
+     target="_blank">
+    سفارش از واتساپ
+  </a>
+
+  <p>شماره تماس: 0707473743</p>
 </section>
 
 <footer>
-
-Dest.style | دنیای شهدخت
-
-<br>
-
-زیبایی، اصالت و سلیقه
-
-<br>
-
-کابل، لیسه مریم، نگاه بزنس سنتر، منزل سوم
-
+  <strong>Dest.style | دنیای شهدخت</strong>
+  <br>
+  زیبایی، اصالت و سلیقه
+  <br>
+  کابل، لیسه مریم، کوچه رستورانت یمی،
+  نگاه بزنس سنتر، منزل سوم
+  <br>
+  © تمام حقوق محفوظ است.
 </footer>
 
 <script>
+let dress = "";
+let customerImage = "";
 
-let dress = "images/04B44236-800C-43DD-87DE-87E2BE1AF8EB.png";
+function chooseDress(button) {
+  document.querySelectorAll(".product button").forEach(b => {
+    b.textContent = "انتخاب لباس";
+    b.classList.remove("selected");
+  });
 
-function chooseDress(button){
+  button.textContent = "انتخاب شد ✓";
+  button.classList.add("selected");
 
-document.querySelectorAll(".product button").forEach(b=>b.textContent="انتخاب لباس");
+  dress = button.closest(".product").querySelector("img").src;
 
-button.textContent="لباس انتخاب شد ✓";
-
-dress=button.parentElement.querySelector("img").src;
-
+  document.getElementById("selectedDress").src = dress;
 }
 
-document.getElementById("photoInput").addEventListener("change",function(){
+document.getElementById("photoInput").addEventListener("change", function() {
+  const file = this.files[0];
 
-const file=this.files[0];
+  if (!file) return;
 
-if(file){
+  if (!file.type.startsWith("image/")) {
+    alert("لطفاً یک عکس انتخاب کنید.");
+    return;
+  }
 
-const reader=new FileReader();
+  if (file.size > 10 * 1024 * 1024) {
+    alert("حجم عکس باید کمتر از ۱۰ مگابایت باشد.");
+    return;
+  }
 
-reader.onload=function(e){
+  const reader = new FileReader();
 
-const img=document.getElementById("customerPhoto");
+  reader.onload = function(e) {
+    customerImage = e.target.result;
+    document.getElementById("customerPhoto").src = customerImage;
+  };
 
-img.src=e.target.result;
-
-img.style.display="block";
-
-};
-
-reader.readAsDataURL(file);
-
-}
-
+  reader.readAsDataURL(file);
 });
 
-function showPreview(){
+function showPreview() {
+  if (!dress) {
+    alert("لطفاً ابتدا یک لباس انتخاب کنید.");
+    return;
+  }
 
-if(!document.getElementById("customerPhoto").src){
+  if (!customerImage) {
+    alert("لطفاً ابتدا عکس خود را آپلود کنید.");
+    return;
+  }
 
-alert("لطفاً ابتدا عکس خود را انتخاب کنید.");
+  document.getElementById("selectedDress").src = dress;
+  document.getElementById("result").style.display = "grid";
 
-return;
-
+  document.getElementById("result").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
 }
-
-document.getElementById("selectedDress").src=dress;
-
-document.getElementById("result").style.display="block";
-
-}
-
-</script>
-
-</body>
-
-</html>
 </script>
 
 </body>
